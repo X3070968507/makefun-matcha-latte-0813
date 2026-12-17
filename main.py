@@ -1,7 +1,7 @@
 """A short iced matcha latte recipe written entirely in grams, with whisking and layering steps and one temperature tip."""
 import os
 
-ENTRY = 'Iced Matcha Latte (1 glass): Whisk 4g ceremonial matcha with 60g water at 80C in a fast W motion until frothy and clump-free. Fill a glass with 120g ice, pour in 180g cold milk and 12g honey, stir once. Slowly pour the matcha over the back of a spoon so it layers green on white. Tip: above 85C matcha turns bitter; 80C keeps it sweet and vivid.'
+ENTRY = 'Iced Matcha Latte (1 glass): Whisk 4g ceremonial matcha with 60g water at 80°C in a fast W motion until frothy and clump-free. Fill a glass with 120g ice, pour in 180g cold milk and 12g honey, stir once. Slowly pour the matcha over the back of a spoon so it layers green on white. Tip: above 85°C matcha turns bitter; 80°C keeps it sweet and vivid.'
 LIMIT = 500
 
 
@@ -10,7 +10,9 @@ def self_check(text):
     assert 1 <= len(text) <= LIMIT, f"{len(text)} chars, limit is {LIMIT}"
     for token in ("4g ceremonial matcha", "60g water", "180g cold milk", "12g honey", "120g ice"):
         assert token in ENTRY, token
-    assert "Whisk" in ENTRY and "layers" in ENTRY and "Tip:" in ENTRY
+    assert "Whisk" in ENTRY and "layers green on white" in ENTRY and "Tip:" in ENTRY
+    assert "80" in ENTRY and "85" in ENTRY  # the single temperature tip, with both numbers
+    assert ENTRY.index("Whisk") < ENTRY.index("layers")  # whisk first, layer last
     return True
 
 
