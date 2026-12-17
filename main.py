@@ -13,6 +13,9 @@ def self_check(text):
     assert "Whisk" in ENTRY and "layers green on white" in ENTRY and "Tip:" in ENTRY
     assert "80" in ENTRY and "85" in ENTRY  # the single temperature tip, with both numbers
     assert ENTRY.index("Whisk") < ENTRY.index("layers")  # whisk first, layer last
+    assert ENTRY.count("Tip:") == 1  # exactly one temperature tip, per the brief
+    for vague in (" ml", " cup", " tbsp", " tsp", " spoonful"):
+        assert vague not in ENTRY.lower(), vague  # every quantity stays in grams
     return True
 
 
