@@ -1,14 +1,16 @@
 """A short iced matcha latte recipe written entirely in grams, with whisking and layering steps and one temperature tip."""
 import os
 
-ENTRY = 'Iced matcha latte: whisk 4g ceremonial matcha with 60g hot water until frothy. Fill a glass with ice, add 180g cold milk and 12g honey, then pour the matcha on top so it layers. Tip: do not use boiling water or the matcha turns bitter.'
+ENTRY = 'Iced Matcha Latte (1 glass): Whisk 4g ceremonial matcha with 60g water at 80C in a fast W motion until frothy and clump-free. Fill a glass with 120g ice, pour in 180g cold milk and 12g honey, stir once. Slowly pour the matcha over the back of a spoon so it layers green on white. Tip: above 85C matcha turns bitter; 80C keeps it sweet and vivid.'
 LIMIT = 500
 
 
 def self_check(text):
     assert text.strip(), "entry must not be blank"
     assert 1 <= len(text) <= LIMIT, f"{len(text)} chars, limit is {LIMIT}"
-    assert "matcha" in ENTRY.lower() and "g " in ENTRY
+    for token in ("4g ceremonial matcha", "60g water", "180g cold milk", "12g honey", "120g ice"):
+        assert token in ENTRY, token
+    assert "Whisk" in ENTRY and "layers" in ENTRY and "Tip:" in ENTRY
     return True
 
 
